@@ -2,96 +2,106 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Target, Compass, Award, CheckCircle2, Users, BookOpen, Clock, ShieldCheck } from 'lucide-react';
 
 export const About: React.FC = () => {
+  const pillars = [
+    {
+      title: 'Expert Trainers',
+      desc: 'Learn from certified native speaking professionals.',
+      // Gold line art university/cap icon
+      icon: (
+        <svg className="w-10 h-10 text-[#B89047]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.25">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 14v7" />
+        </svg>
+      )
+    },
+    {
+      title: 'Proven Methodology',
+      desc: 'Practical & immersive learning for real-life conversations.',
+      // Gold line art book icon
+      icon: (
+        <svg className="w-10 h-10 text-[#B89047]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.25">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      )
+    },
+    {
+      title: 'Global Community',
+      desc: 'Join a diverse community of language learners.',
+      // Gold line art globe icon
+      icon: (
+        <svg className="w-10 h-10 text-[#B89047]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.25">
+          <circle cx="12" cy="12" r="10" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M3.6 9h16.8M3.6 15h16.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    },
+    {
+      title: 'Certified Courses',
+      desc: 'Recognized certifications to boost your career.',
+      // Gold line art certificate icon
+      icon: (
+        <svg className="w-10 h-10 text-[#B89047]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.25">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+        </svg>
+      )
+    }
+  ];
+
   return (
-    <section id="about" className="py-20 bg-white relative overflow-hidden border-t border-slate-100">
+    <section id="about" className="py-20 bg-[#FAF8F5] relative overflow-hidden border-b border-[#C5A880]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Section Title */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3.5 py-1.5 bg-blue-50 text-[#0B3D91] font-extrabold text-xs rounded-full uppercase tracking-wider border border-blue-100">
-            About Afflatus Academy
+          <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#B89047] block">
+            ABOUT AFFLATUS ACADEMY
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            15+ Years of Delivering World-Class Foreign Language Education
+          <h2 className="text-3xl sm:text-4xl font-serif font-medium text-[#0C1E36] tracking-wide">
+            15+ Years of Delivering Excellence in Language Education
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Established in 2009, <strong className="text-slate-900">Afflatus™ Autonomous Academy of Foreign Languages (AAFL)</strong> has built a strong foundation in delivering result-oriented language training across Nagpur & Bhandara.
+          <p className="text-slate-600 font-sans font-light text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            We blend European teaching standards with modern learning techniques to help you communicate with confidence anywhere in the world.
           </p>
         </div>
 
-        {/* Vision & Mission Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {/* Vision */}
-          <motion.div
-            whileHover={{ y: -4 }}
-            className="p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-indigo-50/50 border border-blue-100/80 shadow-sm relative overflow-hidden"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-[#0B3D91] text-white flex items-center justify-center mb-6 shadow-md">
-              <Compass className="w-7 h-7" />
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-3">Our Vision</h3>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              To eliminate language barriers and empower learners to become globally confident communicators through flexible, interactive, and highly effective foreign language training.
-            </p>
-          </motion.div>
-
-          {/* Mission */}
-          <motion.div
-            whileHover={{ y: -4 }}
-            className="p-8 rounded-3xl bg-gradient-to-br from-red-50 to-rose-50/50 border border-red-100/80 shadow-sm relative overflow-hidden"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-[#E53935] text-white flex items-center justify-center mb-6 shadow-md">
-              <Target className="w-7 h-7" />
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-3">Our Mission</h3>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              To provide high-quality language education through personalized guidance, small batch learning, practical communication, and internationally benchmarked teaching methodologies.
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Core Pillars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            {
-              icon: Users,
-              title: 'Small Batch Sizes',
-              desc: 'Maximum 10–12 learners per batch ensuring individual feedback and personalized pacing.',
-            },
-            {
-              icon: ShieldCheck,
-              title: 'Certified Faculty',
-              desc: 'Learn directly from certified native-level linguists with 15+ years of combined experience.',
-            },
-            {
-              icon: BookOpen,
-              title: 'CEFR Standards',
-              desc: 'Curriculum structured according to Common European Framework (A1 to C2) & JLPT standards.',
-            },
-            {
-              icon: Award,
-              title: 'Career & Visa Guidance',
-              desc: 'Comprehensive support for overseas university admissions, TEF Canada, and embassy interviews.',
-            },
-          ].map((item, idx) => (
+        {/* 4 Pillars Aligned in a Row with Dividers */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-y-12 md:gap-y-0 relative">
+          {pillars.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-md hover:border-[#0B3D91]/30 transition-all space-y-3"
+              transition={{ delay: idx * 0.1, duration: 0.5 }}
+              className="flex flex-col items-center text-center px-6 relative group"
             >
-              <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#0B3D91] flex items-center justify-center font-bold">
-                <item.icon className="w-5 h-5" />
+              {/* Divider lines on desktop */}
+              {idx > 0 && (
+                <div className="hidden md:block absolute left-0 top-4 bottom-4 w-px bg-[#C5A880]/20" />
+              )}
+
+              {/* Icon Container */}
+              <div className="mb-5 transition-transform group-hover:scale-105 duration-300">
+                {item.icon}
               </div>
-              <h4 className="font-bold text-slate-900 text-base">{item.title}</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+
+              {/* Heading */}
+              <h3 className="font-serif font-medium text-lg text-[#0C1E36] mb-2 tracking-wide">
+                {item.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-xs text-slate-500 font-sans font-light leading-relaxed max-w-[200px]">
+                {item.desc}
+              </p>
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

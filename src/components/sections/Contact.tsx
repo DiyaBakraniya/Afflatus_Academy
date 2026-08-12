@@ -36,33 +36,36 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-white relative overflow-hidden border-t border-slate-100">
+    <section id="contact" className="py-24 bg-[#FAF8F5] relative overflow-hidden border-b border-[#C5A880]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3.5 py-1.5 bg-red-50 text-[#E53935] font-extrabold text-xs rounded-full uppercase tracking-wider border border-red-100">
-            Contact & Location
+          <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#B89047] block">
+            CONTACT & LOCATION
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-serif font-medium text-[#0C1E36] tracking-wide">
             Visit Our Branches or Get in Touch Today
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
+          <p className="text-slate-600 font-sans font-light text-sm sm:text-base">
             Have questions about course timings, fees, or certifications? Reach out to our counseling desk!
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
           {/* Left Column: Branch Locator & Contact Details */}
           <div className="lg:col-span-6 space-y-6">
+            
             {/* Branch Selector Tabs */}
-            <div className="flex items-center gap-2 p-1.5 bg-slate-100 rounded-2xl">
+            <div className="flex items-center gap-2 p-1 bg-[#F4F0E6] rounded-sm">
               {BRANCHES_DATA.map((b) => (
                 <button
                   key={b.id}
                   onClick={() => setActiveBranch(b.id)}
-                  className={`flex-1 py-3 text-xs sm:text-sm font-bold rounded-xl transition-all ${
+                  className={`flex-1 py-2.5 text-xs font-sans font-bold uppercase tracking-wider rounded-sm transition-all cursor-pointer ${
                     activeBranch === b.id
-                      ? 'bg-white text-[#0B3D91] shadow-md'
+                      ? 'bg-white text-[#0C1E36] shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -72,33 +75,33 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Branch Detail Card */}
-            <div className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
+            <div className="bg-[#F4F0E6]/80 p-6 sm:p-8 rounded-sm border border-[#C5A880]/20 space-y-6">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-extrabold text-slate-900">{currentBranch.name}</h3>
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">
+                <h3 className="text-lg font-serif font-medium text-[#0C1E36] tracking-wide">{currentBranch.name}</h3>
+                <span className="px-2.5 py-1 bg-[#B89047] text-white text-[10px] font-sans font-bold uppercase tracking-wider rounded-sm">
                   Open Today
                 </span>
               </div>
 
-              <div className="space-y-4 text-sm text-slate-700">
+              <div className="space-y-4 text-sm text-slate-700 font-sans font-light">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#E53935] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#B89047] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-slate-900 text-xs uppercase tracking-wider mb-0.5">Address</p>
-                    <p className="text-slate-600">{currentBranch.address}</p>
+                    <p className="font-sans font-bold text-[#0C1E36] text-[10px] uppercase tracking-wider mb-0.5">Address</p>
+                    <p className="text-slate-600 text-xs sm:text-sm">{currentBranch.address}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#0B3D91] shrink-0 mt-0.5" />
+                  <Phone className="w-5 h-5 text-[#B89047] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-slate-900 text-xs uppercase tracking-wider mb-0.5">Helpline</p>
-                    <div className="flex flex-wrap gap-3 font-semibold text-[#0B3D91]">
-                      <a href={`tel:${currentBranch.phone.replace(/\s+/g, '')}`} className="hover:underline">
+                    <p className="font-sans font-bold text-[#0C1E36] text-[10px] uppercase tracking-wider mb-0.5">Helpline</p>
+                    <div className="flex flex-wrap gap-3 font-bold text-[#0C1E36] text-xs sm:text-sm">
+                      <a href={`tel:${currentBranch.phone.replace(/\s+/g, '')}`} className="hover:text-[#B89047] transition-all">
                         {currentBranch.phone}
                       </a>
-                      <span>/</span>
-                      <a href={`tel:${currentBranch.altPhone.replace(/\s+/g, '')}`} className="hover:underline">
+                      <span className="text-slate-300">/</span>
+                      <a href={`tel:${currentBranch.altPhone.replace(/\s+/g, '')}`} className="hover:text-[#B89047] transition-all">
                         {currentBranch.altPhone}
                       </a>
                     </div>
@@ -106,33 +109,33 @@ export const Contact: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-[#B89047] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-slate-900 text-xs uppercase tracking-wider mb-0.5">Official Email</p>
-                    <a href={`mailto:${currentBranch.email}`} className="text-slate-700 font-semibold hover:underline">
+                    <p className="font-sans font-bold text-[#0C1E36] text-[10px] uppercase tracking-wider mb-0.5">Official Email</p>
+                    <a href={`mailto:${currentBranch.email}`} className="text-[#0C1E36] font-bold hover:text-[#B89047] transition-all text-xs sm:text-sm">
                       {currentBranch.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <Clock className="w-5 h-5 text-[#B89047] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-slate-900 text-xs uppercase tracking-wider mb-0.5">Working Hours</p>
-                    <p className="text-slate-600 text-xs">{currentBranch.hours}</p>
+                    <p className="font-sans font-bold text-[#0C1E36] text-[10px] uppercase tracking-wider mb-0.5">Working Hours</p>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{currentBranch.hours}</p>
                   </div>
                 </div>
               </div>
 
               {/* Social Channels */}
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500">Follow Official Handles:</span>
-                <div className="flex items-center gap-3">
+              <div className="pt-4 border-t border-[#C5A880]/15 flex items-center justify-between">
+                <span className="text-[11px] font-bold text-slate-500 font-sans">Follow Official Handles:</span>
+                <div className="flex items-center gap-2">
                   <a
                     href="https://www.facebook.com/Afflatusacademy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-blue-50 text-[#0B3D91] hover:bg-[#0B3D91] hover:text-white transition-all"
+                    className="p-2 rounded-full border border-[#C5A880]/30 text-slate-500 hover:text-[#0C1E36] hover:border-[#0C1E36] transition-all"
                     aria-label="Facebook"
                   >
                     <FacebookIcon />
@@ -141,7 +144,7 @@ export const Contact: React.FC = () => {
                     href="https://instagram.com/academyafflatus"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-red-50 text-[#E53935] hover:bg-[#E53935] hover:text-white transition-all"
+                    className="p-2 rounded-full border border-[#C5A880]/30 text-slate-500 hover:text-[#0C1E36] hover:border-[#0C1E36] transition-all"
                     aria-label="Instagram"
                   >
                     <InstagramIcon />
@@ -151,7 +154,7 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Embedded Google Map */}
-            <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-sm h-60 bg-slate-100 relative">
+            <div className="rounded-sm overflow-hidden border border-[#C5A880]/20 shadow-xs h-60 bg-slate-100 relative">
               <iframe
                 title={`${currentBranch.name} Map Location`}
                 src={currentBranch.mapEmbedUrl}
@@ -165,24 +168,24 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* Right Column: Quick Contact Form */}
-          <div className="lg:col-span-6 bg-slate-900 p-8 sm:p-10 rounded-3xl text-white shadow-xl relative border border-slate-800">
-            <h3 className="text-2xl font-bold mb-2">Send Us a Direct Message</h3>
-            <p className="text-slate-400 text-xs sm:text-sm mb-6">
+          <div className="lg:col-span-6 bg-[#0C1E36] p-8 sm:p-10 rounded-sm text-white shadow-xl relative border border-slate-800/80">
+            <h3 className="text-2xl font-serif font-medium mb-2 text-white">Send Us a Direct Message</h3>
+            <p className="text-slate-300 font-sans font-light text-xs sm:text-sm mb-6">
               Fill out the form below and our counselor will respond with complete course details and fee structure.
             </p>
 
             {formSubmitted ? (
               <div className="text-center py-12 space-y-4">
-                <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/30">
+                <div className="w-16 h-16 bg-[#B89047]/20 text-[#B89047] rounded-full flex items-center justify-center mx-auto border border-[#B89047]/30">
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
-                <h4 className="text-2xl font-bold">Message Sent Successfully!</h4>
-                <p className="text-slate-300 text-sm max-w-sm mx-auto">
-                  Thank you, <span className="text-white font-semibold">{formValues.name}</span>. We have received your inquiry and will call you back shortly!
+                <h4 className="text-2xl font-serif font-medium text-white">Message Sent Successfully!</h4>
+                <p className="text-slate-300 font-sans font-light text-sm max-w-sm mx-auto leading-relaxed">
+                  Thank you, <span className="text-white font-bold">{formValues.name}</span>. We have received your inquiry and will call you back shortly!
                 </p>
                 <button
                   onClick={() => setFormSubmitted(false)}
-                  className="mt-4 px-6 py-2.5 bg-[#0B3D91] text-white font-bold rounded-xl hover:bg-blue-800 transition-all text-xs"
+                  className="mt-6 px-6 py-2.5 bg-[#B89047] hover:bg-[#C5A880] text-[#0C1E36] font-sans font-bold uppercase tracking-wider text-xs rounded-sm transition-all"
                 >
                   Send Another Message
                 </button>
@@ -190,7 +193,7 @@ export const Contact: React.FC = () => {
             ) : (
               <form onSubmit={handleFormSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[10px] font-sans font-bold text-slate-300 uppercase tracking-widest mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -199,13 +202,13 @@ export const Contact: React.FC = () => {
                     placeholder="Enter your name"
                     value={formValues.name}
                     onChange={(e) => setFormValues({ ...formValues, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-800/80 rounded-xl border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-[#E53935] outline-none transition-all"
+                    className="w-full px-4 py-3 bg-[#13263E] border border-slate-700/50 rounded-sm text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#B89047] font-sans"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[10px] font-sans font-bold text-slate-300 uppercase tracking-widest mb-1.5">
                       Phone Number *
                     </label>
                     <input
@@ -214,17 +217,17 @@ export const Contact: React.FC = () => {
                       placeholder="+91 98765 43210"
                       value={formValues.phone}
                       onChange={(e) => setFormValues({ ...formValues, phone: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-800/80 rounded-xl border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-[#E53935] outline-none transition-all"
+                      className="w-full px-4 py-3 bg-[#13263E] border border-slate-700/50 rounded-sm text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#B89047] font-sans"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[10px] font-sans font-bold text-slate-300 uppercase tracking-widest mb-1.5">
                       Preferred Branch
                     </label>
                     <select
                       value={formValues.branch}
                       onChange={(e) => setFormValues({ ...formValues, branch: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-800/80 rounded-xl border border-slate-700 text-white text-sm focus:border-[#E53935] outline-none transition-all"
+                      className="w-full px-4 py-3 bg-[#13263E] border border-slate-700/50 rounded-sm text-white text-sm focus:outline-none focus:border-[#B89047] font-sans appearance-none cursor-pointer"
                     >
                       <option value="Nagpur">Nagpur Branch</option>
                       <option value="Bhandara">Bhandara Branch</option>
@@ -233,7 +236,7 @@ export const Contact: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[10px] font-sans font-bold text-slate-300 uppercase tracking-widest mb-1.5">
                     Email Address
                   </label>
                   <input
@@ -241,12 +244,12 @@ export const Contact: React.FC = () => {
                     placeholder="yourname@gmail.com"
                     value={formValues.email}
                     onChange={(e) => setFormValues({ ...formValues, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-800/80 rounded-xl border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-[#E53935] outline-none transition-all"
+                    className="w-full px-4 py-3 bg-[#13263E] border border-slate-700/50 rounded-sm text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#B89047] font-sans"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[10px] font-sans font-bold text-slate-300 uppercase tracking-widest mb-1.5">
                     Your Message / Inquiry
                   </label>
                   <textarea
@@ -254,20 +257,21 @@ export const Contact: React.FC = () => {
                     placeholder="Tell us which language course or timing you're interested in..."
                     value={formValues.message}
                     onChange={(e) => setFormValues({ ...formValues, message: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-800/80 rounded-xl border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-[#E53935] outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 bg-[#13263E] border border-slate-700/50 rounded-sm text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#B89047] font-sans resize-none"
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 bg-[#E53935] hover:bg-red-700 text-white font-bold text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 group"
+                  className="w-full py-3.5 bg-[#B89047] hover:bg-[#C5A880] text-[#0C1E36] font-sans font-bold uppercase tracking-wider text-xs rounded-sm shadow-lg transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
                 >
-                  <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <Send className="w-3.5 h-3.5" />
                   Send Inquiry Now
                 </button>
               </form>
             )}
           </div>
+          
         </div>
       </div>
     </section>

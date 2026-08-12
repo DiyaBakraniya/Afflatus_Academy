@@ -1,82 +1,122 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Star, Quote, Award, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TESTIMONIALS_DATA } from '../../data/academyData';
 
 export const Testimonials: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev === 0 ? TESTIMONIALS_DATA.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev === TESTIMONIALS_DATA.length - 1 ? 0 : prev + 1));
+  };
+
+  const current = TESTIMONIALS_DATA[activeIndex] || TESTIMONIALS_DATA[0];
+
   return (
-    <section id="testimonials" className="py-20 bg-slate-50 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3.5 py-1.5 bg-blue-50 text-[#0B3D91] font-extrabold text-xs rounded-full uppercase tracking-wider border border-blue-100">
-            Student Success Stories
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Hear From Our Proud Graduates
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
-            Discover how Afflatus Academy helped students achieve international certifications, job placements, and study abroad visas.
-          </p>
-        </div>
+    <section id="testimonials" className="pb-24 pt-8 bg-[#0C1E36] text-white relative overflow-hidden border-b border-[#C5A880]/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Divider line between Statistics and Testimonials */}
+        <div className="border-t border-slate-800/80 pt-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            
+            {/* Left side: Testimonial content */}
+            <div className="lg:col-span-9 space-y-6">
+              
+              {/* Gold uppercase tracking label */}
+              <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#B89047] block">
+                HEAR FROM OUR GLOBAL LEARNERS
+              </span>
 
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {TESTIMONIALS_DATA.map((t, idx) => (
-            <motion.div
-              key={t.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between relative group"
-            >
-              <Quote className="absolute top-6 right-6 w-10 h-10 text-slate-100 group-hover:text-blue-100 transition-colors pointer-events-none" />
+              {/* Large quote mark */}
+              <span className="text-7xl font-serif text-[#B89047] leading-none block select-none -mb-6">
+                “
+              </span>
 
-              <div className="space-y-4 relative z-10">
-                {/* Rating & Language Badge */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-amber-400">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400" />
-                    ))}
-                  </div>
-                  <span className="px-3 py-1 bg-blue-50 text-[#0B3D91] font-extrabold text-xs rounded-full border border-blue-100">
-                    {t.language}
-                  </span>
-                </div>
+              {/* Slide container */}
+              <div className="min-h-[160px] flex items-center">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeIndex}
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ duration: 0.35, ease: 'easeInOut' }}
+                    className="space-y-6"
+                  >
+                    {/* Quote text */}
+                    <p className="text-lg sm:text-2xl font-serif font-light text-slate-100 italic leading-relaxed max-w-4xl">
+                      {current.quote}
+                    </p>
 
-                <p className="text-slate-700 text-sm italic leading-relaxed">
-                  "{t.quote}"
-                </p>
-
-                {/* Achievement Badge */}
-                <div className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100">
-                  <Award className="w-4 h-4 text-emerald-600" />
-                  <span>{t.achievement}</span>
-                </div>
+                    {/* Student Info */}
+                    <div className="flex items-center gap-4">
+                      <img
+                        src={current.image}
+                        alt={current.name}
+                        className="w-12 h-12 rounded-full border border-[#B89047] object-cover shrink-0"
+                      />
+                      <div>
+                        <h4 className="font-serif font-medium text-base text-white">
+                          {current.name}
+                        </h4>
+                        <p className="text-xs text-slate-400 font-sans mt-0.5">
+                          {current.role} • {current.branch} Branch
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
-              {/* Student Profile Row */}
-              <div className="flex items-center gap-4 pt-6 border-t border-slate-100 mt-6">
-                <img
-                  src={t.image}
-                  alt={t.name}
-                  className="w-12 h-12 rounded-full object-cover border-2 border-[#0B3D91]"
-                />
-                <div>
-                  <h4 className="font-bold text-slate-900 text-sm">{t.name}</h4>
-                  <p className="text-xs text-slate-500">{t.role}</p>
-                  <span className="text-[10px] text-slate-400 font-medium flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-[#E53935]" /> {t.branch} Branch
-                  </span>
-                </div>
+            </div>
+
+            {/* Right side: Controls */}
+            <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-end gap-6 pb-2">
+              
+              {/* Pagination Dots */}
+              <div className="flex items-center gap-2">
+                {TESTIMONIALS_DATA.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                      idx === activeIndex ? 'bg-[#B89047] w-4' : 'bg-slate-600'
+                    }`}
+                    aria-label={`Go to slide ${idx + 1}`}
+                  />
+                ))}
               </div>
-            </motion.div>
-          ))}
+
+              {/* Navigation Arrows */}
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={handlePrev}
+                  className="w-10 h-10 rounded-full border border-slate-700 hover:border-[#B89047] text-slate-400 hover:text-white flex items-center justify-center transition-all cursor-pointer"
+                  aria-label="Previous Testimonial"
+                >
+                  <ChevronLeft className="w-5 h-5 stroke-[1.5]" />
+                </button>
+                <button
+                  onClick={handleNext}
+                  className="w-10 h-10 rounded-full border border-slate-700 hover:border-[#B89047] text-slate-400 hover:text-white flex items-center justify-center transition-all cursor-pointer"
+                  aria-label="Next Testimonial"
+                >
+                  <ChevronRight className="w-5 h-5 stroke-[1.5]" />
+                </button>
+              </div>
+
+            </div>
+
+          </div>
         </div>
+
       </div>
     </section>
   );

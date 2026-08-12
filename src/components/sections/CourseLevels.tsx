@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen, Check, Layers, ChevronRight } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 export const CourseLevels: React.FC = () => {
   const [activeTab, setActiveTab] = useState('a1');
@@ -95,17 +95,18 @@ export const CourseLevels: React.FC = () => {
   ];
 
   return (
-    <section id="levels" className="py-20 bg-white relative overflow-hidden border-t border-slate-100">
+    <section id="levels" className="py-24 bg-[#FAF8F5] relative overflow-hidden border-b border-[#C5A880]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3.5 py-1.5 bg-blue-50 text-[#0B3D91] font-extrabold text-xs rounded-full uppercase tracking-wider border border-blue-100">
-            CEFR International Framework
+          <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#B89047] block">
+            CEFR INTERNATIONAL FRAMEWORK
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-serif font-medium text-[#0C1E36] tracking-wide">
             Structured Language Progression (A1 to C2)
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
+          <p className="text-slate-600 font-sans font-light text-sm sm:text-base">
             Track your journey from complete beginner to near-native fluency with clear milestone outcomes.
           </p>
         </div>
@@ -118,14 +119,14 @@ export const CourseLevels: React.FC = () => {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap border flex items-center gap-2 shrink-0 ${
+                className={`px-5 py-3 rounded-sm font-sans font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap border flex items-center gap-2 shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-[#0B3D91] text-white border-[#0B3D91] shadow-md'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    ? 'bg-[#0C1E36] text-white border-[#0C1E36]'
+                    : 'bg-white text-slate-600 border-[#C5A880]/30 hover:bg-[#F4F0E6]/50'
                 }`}
               >
                 <span>{item.level}</span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'}`}>
+                <span className={`text-[9px] px-1.5 py-0.5 rounded-sm font-sans font-bold ${isActive ? 'bg-[#B89047] text-white' : 'bg-slate-100 text-slate-500'}`}>
                   {item.sub}
                 </span>
               </button>
@@ -142,41 +143,41 @@ export const CourseLevels: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="bg-gradient-to-br from-slate-50 to-blue-50/40 p-8 sm:p-10 rounded-3xl border border-blue-100/80 shadow-md max-w-4xl mx-auto"
+              className="bg-[#F4F0E6]/80 p-8 sm:p-10 rounded-sm border border-[#C5A880]/20 max-w-4xl mx-auto shadow-xs"
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-200/80">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-[#C5A880]/20">
                 <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="px-3 py-1 bg-[#E53935] text-white text-xs font-extrabold rounded-lg">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="px-2.5 py-1 bg-[#B89047] text-white text-[10px] font-sans font-bold uppercase tracking-wider rounded-sm">
                       {item.level}
                     </span>
-                    <span className="text-xs font-semibold text-slate-500">{item.sub}</span>
+                    <span className="text-xs font-medium text-slate-500 font-sans">{item.sub}</span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#0C1E36] tracking-wide">
                     {item.title}
                   </h3>
                 </div>
-                <div className="px-4 py-2 bg-white rounded-xl border border-slate-200 shadow-2xs text-xs font-bold text-[#0B3D91]">
+                <div className="px-4 py-2 bg-white rounded-sm border border-[#C5A880]/20 text-xs font-bold text-[#0C1E36] font-sans">
                   ⏱ Duration: {item.duration}
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+              <p className="text-sm text-slate-600 font-sans font-light leading-relaxed mb-6">
                 {item.desc}
               </p>
 
               <div>
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0B3D91] mb-4">
+                <h4 className="text-xs font-sans font-bold uppercase tracking-widest text-[#B89047] mb-4">
                   Target Competencies & Outcome Skills:
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {item.skills.map((skill, i) => (
                     <div
                       key={i}
-                      className="p-3 bg-white rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 flex items-start gap-2.5 shadow-2xs"
+                      className="p-3 bg-white rounded-sm border border-slate-100 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5"
                     >
-                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{skill}</span>
+                      <Check className="w-4 h-4 text-[#B89047] shrink-0 mt-0.5" />
+                      <span className="font-sans font-light">{skill}</span>
                     </div>
                   ))}
                 </div>

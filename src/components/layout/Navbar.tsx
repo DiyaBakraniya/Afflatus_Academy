@@ -57,20 +57,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApply }) => {
   return (
     <>
       {/* Top Utility Bar */}
-      <div className="bg-[#0B3D91] text-white text-xs py-2 px-4 border-b border-blue-800/40 hidden sm:block">
+      <div className="bg-[#0C1E36] text-white text-xs py-2 px-4 border-b border-[#C5A880]/25 hidden sm:block">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 font-medium text-blue-100">
-              <MapPin className="w-3.5 h-3.5 text-[#E53935]" /> Branches: Nagpur & Bhandara
+            <span className="flex items-center gap-1.5 font-medium text-slate-300">
+              <MapPin className="w-3.5 h-3.5 text-[#B89047]" /> Branches: Nagpur & Bhandara
             </span>
-            <span className="flex items-center gap-1.5 font-medium text-blue-100">
-              <Phone className="w-3.5 h-3.5 text-[#E53935]" /> +91 93072 36932 / +91 74472 90373
+            <span className="flex items-center gap-1.5 font-medium text-slate-300">
+              <Phone className="w-3.5 h-3.5 text-[#B89047]" /> +91 93072 36932 / +91 74472 90373
             </span>
           </div>
-          <div className="flex items-center gap-4 text-blue-200">
-            <span className="font-semibold text-white">Est. 2009</span>
+          <div className="flex items-center gap-4 text-slate-400">
+            <span className="font-semibold text-[#B89047]">Est. 2009</span>
             <span>•</span>
-            <span className="flex items-center gap-1 text-emerald-300 font-semibold">
+            <span className="flex items-center gap-1 text-emerald-400 font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Admissions Open 2026
             </span>
           </div>
@@ -81,8 +81,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApply }) => {
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-lg shadow-slate-900/5 py-3 border-b border-slate-100'
-            : 'bg-white py-4 border-b border-slate-100'
+            ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-md py-3 border-b border-[#C5A880]/20'
+            : 'bg-[#FAF8F5] py-4 border-b border-[#C5A880]/15'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -99,17 +99,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApply }) => {
                 <a
                   key={link.id}
                   href={link.href}
-                  className={`px-3 py-2 text-sm font-semibold rounded-lg transition-all relative ${
+                  className={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all relative ${
                     isActive
-                      ? 'text-[#0B3D91] bg-blue-50/80'
-                      : 'text-slate-700 hover:text-[#0B3D91] hover:bg-slate-50'
+                      ? 'text-[#0C1E36]'
+                      : 'text-slate-600 hover:text-[#0C1E36]'
                   }`}
                 >
                   {link.label}
                   {isActive && (
                     <motion.div
                       layoutId="activeTabIndicator"
-                      className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#E53935] rounded-full"
+                      className="absolute -bottom-1.5 left-3 right-3 h-0.5 bg-[#B89047] rounded-full"
                     />
                   )}
                 </a>
@@ -121,16 +121,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApply }) => {
           <div className="flex items-center gap-3">
             <button
               onClick={() => onOpenApply()}
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-[#E53935] hover:bg-red-700 text-white font-bold text-sm rounded-xl shadow-md shadow-red-600/20 hover:shadow-lg transition-all group"
+              className="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 bg-[#0C1E36] hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider rounded-sm transition-all"
             >
-              <GraduationCap className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-              Apply Now
+              Enroll Now
             </button>
 
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-all focus:outline-none"
+              className="lg:hidden p-2 rounded-lg text-[#0C1E36] hover:bg-slate-100 transition-all focus:outline-none"
               aria-label="Toggle Mobile Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -146,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApply }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-b border-slate-200 shadow-xl overflow-hidden fixed inset-x-0 top-[65px] z-30"
+            className="lg:hidden bg-[#FAF8F5] border-b border-[#C5A880]/20 shadow-xl overflow-hidden fixed inset-x-0 top-[60px] z-30"
           >
             <div className="p-5 space-y-3">
               {navLinks.map((link) => (
@@ -154,25 +153,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApply }) => {
                   key={link.id}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between p-3 rounded-xl font-semibold text-sm transition-all ${
+                  className={`flex items-center justify-between p-3 rounded-lg font-bold text-xs tracking-wider uppercase transition-all ${
                     activeSection === link.id
-                      ? 'bg-blue-50 text-[#0B3D91]'
-                      : 'text-slate-700 hover:bg-slate-50'
+                      ? 'bg-[#F4F0E6] text-[#0C1E36]'
+                      : 'text-slate-600 hover:bg-[#F4F0E6]/50'
                   }`}
                 >
                   <span>{link.label}</span>
                   <ChevronRight className="w-4 h-4 text-slate-400" />
                 </a>
               ))}
-              <div className="pt-3 border-t border-slate-100">
+              <div className="pt-3 border-t border-[#C5A880]/20">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenApply();
                   }}
-                  className="w-full py-3 bg-[#E53935] hover:bg-red-700 text-white font-bold text-sm rounded-xl shadow-md flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-[#0C1E36] hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider rounded-sm transition-all flex items-center justify-center gap-2"
                 >
-                  <GraduationCap className="w-5 h-5" /> Apply Now for Admissions
+                  Enroll Now
                 </button>
               </div>
             </div>

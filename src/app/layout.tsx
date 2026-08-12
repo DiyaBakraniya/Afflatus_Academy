@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Inter, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -8,10 +8,10 @@ const inter = Inter({
   display: 'swap',
 });
 
-const poppins = Poppins({
-  weight: ['400', '500', '600', '700', '800', '900'],
+const cormorant = Cormorant_Garamond({
+  weight: ['300', '400', '500', '600', '700'],
   subsets: ['latin'],
-  variable: '--font-poppins',
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
@@ -93,14 +93,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${poppins.variable}`}>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${cormorant.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans bg-[#F8FAFC] text-slate-900 antialiased selection:bg-[#0B3D91] selection:text-white">
+      <body className="font-sans bg-[#FAF8F5] text-[#0C1E36] antialiased selection:bg-[#B89047] selection:text-white">
         {children}
       </body>
     </html>

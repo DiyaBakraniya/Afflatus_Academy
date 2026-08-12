@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Logo } from '../brand/Logo';
-import { Phone, Mail, MapPin, Globe, ArrowUpRight, Heart } from 'lucide-react';
+import { Mail, Send, Check } from 'lucide-react';
 import { BRANCHES_DATA } from '../../data/academyData';
 
 const FacebookIcon = () => (
@@ -17,23 +17,137 @@ const InstagramIcon = () => (
   </svg>
 );
 
+const YouTubeIcon = () => (
+  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+    <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.518 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </svg>
+);
+
+const LinkedInIcon = () => (
+  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+  </svg>
+);
+
 export const Footer: React.FC = () => {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      setSubscribed(true);
+      setEmail('');
+    }
+  };
+
   return (
-    <footer className="bg-slate-950 text-white pt-16 pb-12 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
-          {/* Brand Info */}
+    <footer className="bg-[#FAF8F5] text-slate-700 pt-16 pb-12 border-t border-[#C5A880]/20 relative overflow-hidden">
+      
+      {/* 1. Global Monuments SVG Line Art Sketch at the bottom */}
+      <div className="absolute bottom-0 left-0 right-0 pointer-events-none z-0 opacity-15 md:opacity-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <svg viewBox="0 0 1200 120" className="w-full h-20 sm:h-24 text-[#C5A880] stroke-[1] fill-none" stroke="currentColor">
+          {/* Ground line */}
+          <line x1="0" y1="110" x2="1200" y2="110" />
+          
+          {/* Windmill */}
+          <path d="M50 110 L65 60 H85 L100 110 M75 60 L75 45 M50 35 L100 55 M100 35 L50 55" />
+          
+          {/* Eiffel Tower (Paris) */}
+          <path d="M180 110 L210 20 H225 L255 110 M195 110 Q218 80 240 110 M200 75 H235 M205 50 H230" />
+          
+          {/* Colosseum (Rome) */}
+          <path d="M360 110 V75 Q360 65 410 65 T460 75 V110 M380 110 V85 H395 V110 M425 110 V85 H440 V110 M370 90 H450" />
+          
+          {/* Big Ben (London) */}
+          <path d="M570 110 V30 H600 V110 M570 30 L585 10 L600 30 M578 45 H592 V55 H578 Z M585 38 V48 M580 43 H590" />
+          
+          {/* Taj Mahal */}
+          <path d="M720 110 V80 H840 V110 M730 80 V90 H830 V80 M780 80 C760 80 755 55 780 55 C805 55 800 80 780 80 Z M710 110 V60 M710 60 Q710 55 712 55 M850 110 V60 M850 60 Q850 55 852 55" />
+          
+          {/* Pagoda */}
+          <path d="M960 110 V95 M1010 110 V95 M945 95 Q985 95 1025 95 L1010 80 M960 80 L955 80 Q985 80 1015 80 L1000 65 M970 65 L965 65 Q985 65 1005 65 L995 50 M975 50 L985 35 L995 50" />
+        </svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Footer Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#C5A880]/20">
+          
+          {/* Column 1: Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Logo variant="light" size="lg" />
-            <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              Afflatus™ Autonomous Academy of Foreign Languages (Est. 2009) is dedicated to empowering students and professionals with international language fluency, cultural mastery, and global career opportunities.
+            <Logo size="lg" />
+            <p className="text-slate-500 font-sans font-light text-sm leading-relaxed max-w-sm">
+              Premier autonomous academy of foreign languages since 2009. We offer comprehensive, CEFR-aligned training to unlock international careers and educational pathways.
             </p>
-            <div className="flex items-center gap-3 pt-2">
+          </div>
+
+          {/* Column 2: Quick Links */}
+          <div className="space-y-4">
+            <h4 className="font-serif font-medium text-[#0C1E36] text-sm uppercase tracking-wider">
+              Quick Links
+            </h4>
+            <ul className="space-y-2.5 text-xs font-sans text-slate-500 font-medium">
+              <li><a href="#about" className="hover:text-[#B89047] transition-all">About Us</a></li>
+              <li><a href="#courses" className="hover:text-[#B89047] transition-all">Courses</a></li>
+              <li><a href="#why-us" className="hover:text-[#B89047] transition-all">Why Choose Us</a></li>
+              <li><a href="#levels" className="hover:text-[#B89047] transition-all">Path to Mastery</a></li>
+              <li><a href="#testimonials" className="hover:text-[#B89047] transition-all">Testimonials</a></li>
+              <li><a href="#contact" className="hover:text-[#B89047] transition-all">Contact Us</a></li>
+            </ul>
+          </div>
+
+          {/* Column 3: Our Courses */}
+          <div className="space-y-4">
+            <h4 className="font-serif font-medium text-[#0C1E36] text-sm uppercase tracking-wider">
+              Our Courses
+            </h4>
+            <ul className="space-y-2.5 text-xs font-sans text-slate-500 font-medium">
+              <li><a href="#courses" className="hover:text-[#B89047] transition-all">🇬🇧 English</a></li>
+              <li><a href="#courses" className="hover:text-[#B89047] transition-all">🇫🇷 French</a></li>
+              <li><a href="#courses" className="hover:text-[#B89047] transition-all">🇩🇪 German</a></li>
+              <li><a href="#courses" className="hover:text-[#B89047] transition-all">🇯🇵 Japanese</a></li>
+              <li><a href="#courses" className="hover:text-[#B89047] transition-all">🇪🇸 Spanish</a></li>
+              <li><a href="#courses" className="hover:text-[#B89047] transition-all">🇮🇹 Italian</a></li>
+            </ul>
+          </div>
+
+          {/* Column 4: Stay Connected & Newsletter */}
+          <div className="space-y-4">
+            <h4 className="font-serif font-medium text-[#0C1E36] text-sm uppercase tracking-wider">
+              Stay Connected
+            </h4>
+            <p className="text-xs text-slate-500 font-light font-sans">
+              Subscribe to our newsletter for updates and offers.
+            </p>
+            
+            {/* Newsletter input */}
+            <form onSubmit={handleSubscribe} className="flex max-w-xs relative border border-[#C5A880]/30 rounded-sm overflow-hidden bg-white">
+              <input
+                type="email"
+                required
+                placeholder="Your Email Address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full pl-3 pr-10 py-2 bg-transparent text-xs text-slate-800 placeholder-slate-400 focus:outline-none font-sans"
+              />
+              <button
+                type="submit"
+                className="absolute right-0 top-0 bottom-0 px-3 bg-[#0C1E36] hover:bg-slate-800 text-white flex items-center justify-center transition-all cursor-pointer"
+                aria-label="Subscribe"
+              >
+                {subscribed ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Send className="w-3.5 h-3.5" />}
+              </button>
+            </form>
+
+            {/* Social media icons */}
+            <div className="flex items-center gap-2.5 pt-2">
               <a
                 href="https://www.facebook.com/Afflatusacademy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-slate-900 hover:bg-[#0B3D91] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-800"
+                className="w-8 h-8 rounded-full border border-[#C5A880]/30 text-slate-500 hover:text-[#0C1E36] hover:border-[#0C1E36] flex items-center justify-center transition-all"
                 aria-label="Facebook"
               >
                 <FacebookIcon />
@@ -42,83 +156,42 @@ export const Footer: React.FC = () => {
                 href="https://instagram.com/academyafflatus"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-slate-900 hover:bg-[#E53935] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-800"
+                className="w-8 h-8 rounded-full border border-[#C5A880]/30 text-slate-500 hover:text-[#0C1E36] hover:border-[#0C1E36] flex items-center justify-center transition-all"
                 aria-label="Instagram"
               >
                 <InstagramIcon />
               </a>
               <a
-                href="mailto:afflatusacademy@gmail.com"
-                className="w-10 h-10 rounded-full bg-slate-900 hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-800"
-                aria-label="Email"
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full border border-[#C5A880]/30 text-slate-500 hover:text-[#0C1E36] hover:border-[#0C1E36] flex items-center justify-center transition-all"
+                aria-label="YouTube"
               >
-                <Mail className="w-4 h-4" />
+                <YouTubeIcon />
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full border border-[#C5A880]/30 text-slate-500 hover:text-[#0C1E36] hover:border-[#0C1E36] flex items-center justify-center transition-all"
+                aria-label="LinkedIn"
+              >
+                <LinkedInIcon />
               </a>
             </div>
           </div>
 
-          {/* Languages Offered */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <Globe className="w-4 h-4 text-[#E53935]" /> Languages
-            </h3>
-            <ul className="space-y-2.5 text-xs text-slate-400 font-medium">
-              <li><a href="#courses" className="hover:text-white transition-all flex items-center gap-1.5">🇬🇧 English Program</a></li>
-              <li><a href="#courses" className="hover:text-white transition-all flex items-center gap-1.5">🇫🇷 French (Français)</a></li>
-              <li><a href="#courses" className="hover:text-white transition-all flex items-center gap-1.5">🇩🇪 German (Deutsch)</a></li>
-              <li><a href="#courses" className="hover:text-white transition-all flex items-center gap-1.5">🇯🇵 Japanese (日本語)</a></li>
-              <li><a href="#courses" className="hover:text-white transition-all flex items-center gap-1.5">🇪🇸 Spanish (Español)</a></li>
-              <li><a href="#courses" className="hover:text-white transition-all flex items-center gap-1.5">🇮🇹 Italian (Italiano)</a></li>
-            </ul>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
-              Quick Links
-            </h3>
-            <ul className="space-y-2.5 text-xs text-slate-400 font-medium">
-              <li><a href="#about" className="hover:text-white transition-all">About Afflatus</a></li>
-              <li><a href="#why-us" className="hover:text-white transition-all">Why Choose Us</a></li>
-              <li><a href="#levels" className="hover:text-white transition-all">Course Levels (A1-C2)</a></li>
-              <li><a href="#testimonials" className="hover:text-white transition-all">Student Success Stories</a></li>
-              <li><a href="#gallery" className="hover:text-white transition-all">Academy Gallery</a></li>
-              <li><a href="#faq" className="hover:text-white transition-all">Frequently Asked Questions</a></li>
-              <li><a href="#contact" className="hover:text-white transition-all">Contact Us</a></li>
-            </ul>
-          </div>
-
-          {/* Branch Contact Details */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#E53935]" /> Branches
-            </h3>
-            <div className="space-y-4 text-xs text-slate-400">
-              {BRANCHES_DATA.map((b) => (
-                <div key={b.id} className="space-y-1">
-                  <p className="font-bold text-slate-200">{b.name}</p>
-                  <p className="text-[11px] leading-snug">{b.address}</p>
-                  <a
-                    href={`tel:${b.phone.replace(/\s+/g, '')}`}
-                    className="inline-flex items-center gap-1 text-[#E53935] hover:underline font-semibold mt-1"
-                  >
-                    <Phone className="w-3 h-3" /> {b.phone}
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Bottom copyright row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 pb-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-4">
           <p>© {new Date().getFullYear()} Afflatus™ Autonomous Academy of Foreign Languages. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <a href="#privacy" className="hover:text-slate-300 transition-all">Privacy Policy</a>
-            <a href="#terms" className="hover:text-slate-300 transition-all">Terms of Service</a>
-            <a href="#sitemap" className="hover:text-slate-300 transition-all">Sitemap</a>
-          </div>
+          <p className="font-sans font-light tracking-wide text-slate-500">
+            Designed with passion for global learners.
+          </p>
         </div>
+
       </div>
     </footer>
   );
