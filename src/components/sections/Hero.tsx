@@ -26,24 +26,27 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
   };
 
   return (
-    <section id="home" className="relative overflow-hidden" style={{ minHeight: '580px' }}>
+    <section id="home" className="relative overflow-hidden" style={{ minHeight: '760px' }}>
 
       {/* ── Full-bleed Paris background photo ── */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-no-repeat"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1920&q=80')`
+          backgroundImage: "url('/images/hero-bg.jpeg')",
+          backgroundPosition: 'center 30%',
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat'
         }}
       />
 
-      {/* ── Left gradient: darkens left side for text readability ── */}
-      <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/50 to-transparent pointer-events-none" />
+      {/* ── Left-side overlay only for text readability; keep image rich on right side ── */}
+      <div className="absolute inset-y-0 left-0 w-full lg:w-1/2 bg-gradient-to-r from-slate-950/30 via-slate-950/10 to-transparent pointer-events-none" />
 
-      {/* ── Bottom gradient: light fade ── */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white/20 to-transparent pointer-events-none" />
+      {/* ── Bottom fade: very subtle edge softening only ── */}
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-slate-950/5 to-transparent pointer-events-none" />
 
       {/* ── Content ── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24" style={{ transform: 'translateX(100px)' }}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* ──────────── Left Column ──────────── */}
