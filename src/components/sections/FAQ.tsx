@@ -20,29 +20,30 @@ export const FAQ: React.FC = () => {
   );
 
   return (
-    <section id="faq" className="py-20 bg-slate-50 relative overflow-hidden">
+    <section id="faq" className="py-24 bg-[#FAF8F5] relative overflow-hidden border-b border-[#C5A880]/15">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Title */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <span className="px-3.5 py-1.5 bg-blue-50 text-[#0B3D91] font-extrabold text-xs rounded-full uppercase tracking-wider border border-blue-100">
-            Frequently Asked Questions
+          <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#B89047] block">
+            FREQUENTLY ASKED QUESTIONS
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-serif font-medium text-[#0C1E36] tracking-wide">
             Got Questions? We Have Answers.
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
+          <p className="text-slate-600 font-sans font-light text-sm sm:text-base">
             Find everything you need to know about our courses, certifications, and admission process.
           </p>
 
           {/* Search bar */}
           <div className="relative max-w-md mx-auto pt-4">
-            <Search className="w-5 h-5 text-slate-400 absolute left-4 top-7" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-7" />
             <input
               type="text"
               placeholder="Search questions (e.g. online, fees, JLPT, Goethe)..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-white rounded-2xl border border-slate-200 shadow-2xs focus:border-[#0B3D91] focus:ring-2 focus:ring-blue-100 outline-none text-slate-800 text-sm transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-white rounded-sm border border-[#C5A880]/30 focus:border-[#B89047] outline-none text-slate-700 text-xs font-sans font-light transition-all"
             />
           </div>
         </div>
@@ -50,7 +51,7 @@ export const FAQ: React.FC = () => {
         {/* Accordion List */}
         <div className="space-y-4">
           {filteredFaqs.length === 0 ? (
-            <div className="text-center py-8 text-slate-500 text-sm">
+            <div className="text-center py-8 text-slate-400 text-xs font-sans font-light">
               No questions found matching "{searchTerm}". Please feel free to contact us directly!
             </div>
           ) : (
@@ -59,19 +60,19 @@ export const FAQ: React.FC = () => {
               return (
                 <div
                   key={faq.id}
-                  className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden transition-all"
+                  className="bg-white rounded-sm border border-[#C5A880]/20 overflow-hidden transition-all shadow-xs"
                 >
                   <button
                     onClick={() => toggleAcc(faq.id)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-base sm:text-lg hover:text-[#0B3D91] transition-colors"
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-serif font-medium text-[#0C1E36] text-base hover:text-[#B89047] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-3">
-                      <HelpCircle className="w-5 h-5 text-[#E53935] shrink-0" />
+                      <HelpCircle className="w-5 h-5 text-[#B89047] shrink-0 stroke-[1.5]" />
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180 text-[#0B3D91]' : ''
+                      className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'rotate-180 text-[#B89047]' : ''
                       }`}
                     />
                   </button>
@@ -84,7 +85,7 @@ export const FAQ: React.FC = () => {
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <div className="px-6 pb-6 pt-2 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+                        <div className="px-6 pb-6 pt-2 text-slate-500 font-sans font-light text-xs sm:text-sm leading-relaxed border-t border-slate-100">
                           {faq.answer}
                         </div>
                       </motion.div>

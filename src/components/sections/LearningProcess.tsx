@@ -2,65 +2,105 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquare, UserCheck, CheckSquare, Presentation, Mic, Award, ShieldCheck, Briefcase } from 'lucide-react';
+import { User, MessageCircle, BookOpen, Headphones, Award, Globe } from 'lucide-react';
 
 export const LearningProcess: React.FC = () => {
   const steps = [
-    { num: '01', title: 'Enquiry', desc: 'Submit inquiry online or visit our Nagpur / Bhandara branch.', icon: MessageSquare },
-    { num: '02', title: 'Counseling', desc: 'Free 1-on-1 assessment to select the ideal language & CEFR level.', icon: UserCheck },
-    { num: '03', title: 'Admission', desc: 'Enroll into morning, evening, or weekend flexible batch slots.', icon: CheckSquare },
-    { num: '04', title: 'Classes', desc: 'Interactive smart classroom sessions with native-aligned faculty.', icon: Presentation },
-    { num: '05', title: 'Practice', desc: '80% focus on speaking, accent, roleplay & listening exercises.', icon: Mic },
-    { num: '06', title: 'Examination', desc: 'Structured internal level tests and mock JLPT/Goethe/DELF exams.', icon: Award },
-    { num: '07', title: 'Certification', desc: 'Earn internationally valid Afflatus Autonomous Academy certificates.', icon: ShieldCheck },
-    { num: '08', title: 'Career Support', desc: 'Resume building, visa interview prep, and overseas admission support.', icon: Briefcase },
+    {
+      num: '1',
+      title: 'Assess',
+      desc: 'We evaluate your current level',
+      icon: User
+    },
+    {
+      num: '2',
+      title: 'Learn',
+      desc: 'Engage with interactive lessons',
+      icon: MessageCircle
+    },
+    {
+      num: '3',
+      title: 'Practice',
+      desc: 'Real conversations & exercises',
+      icon: BookOpen
+    },
+    {
+      num: '4',
+      title: 'Immerse',
+      desc: 'Experience cultural immersion',
+      icon: Headphones
+    },
+    {
+      num: '5',
+      title: 'Certify',
+      desc: 'Achieve recognized certifications',
+      icon: Award
+    },
+    {
+      num: '6',
+      title: 'Achieve',
+      desc: 'Unlock global opportunities',
+      icon: Globe
+    }
   ];
 
   return (
-    <section className="py-20 bg-white relative overflow-hidden border-t border-slate-100">
+    <section id="levels" className="py-24 bg-[#FAF8F5] relative overflow-hidden border-b border-[#C5A880]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3.5 py-1.5 bg-blue-50 text-[#0B3D91] font-extrabold text-xs rounded-full uppercase tracking-wider border border-blue-100">
-            Student Journey
+        
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-20 space-y-3">
+          <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#B89047] block">
+            YOUR 6-STEP PATH TO GLOBAL LANGUAGE MASTERY
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Your 8-Step Path to Global Language Mastery
+          <h2 className="text-3xl sm:text-4xl font-serif font-medium text-[#0C1E36] tracking-wide">
+            A Proven Roadmap from First Lesson to Full Fluency
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
-            A structured, transparent roadmap from initial inquiry to career success.
+          <p className="text-slate-600 font-sans font-light text-sm sm:text-base">
+            Our structured method ensures you absorb language naturally through cultural and conversational pathways.
           </p>
         </div>
 
-        {/* Steps Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-          {steps.map((step, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.06 }}
-              className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-[#0B3D91]/30 transition-all relative group"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-black text-slate-300 group-hover:text-[#E53935] transition-colors">
-                  {step.num}
-                </span>
-                <div className="w-10 h-10 rounded-xl bg-white text-[#0B3D91] border border-slate-200 flex items-center justify-center shadow-2xs group-hover:bg-[#0B3D91] group-hover:text-white transition-all">
-                  <step.icon className="w-5 h-5" />
-                </div>
-              </div>
+        {/* 6 Steps Timeline (Horizontal on desktop, Vertical on mobile) */}
+        <div className="relative">
+          
+          {/* Horizontal Line (Desktop) */}
+          <div className="hidden lg:block absolute left-[8%] right-[8%] top-8 h-[2px] bg-[#C5A880]/30 z-0" />
 
-              <h3 className="font-bold text-slate-900 text-base mb-1">
-                {step.title}
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {step.desc}
-              </p>
-            </motion.div>
-          ))}
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-y-12 lg:gap-y-0 gap-x-6 relative z-10">
+            {steps.map((step, idx) => {
+              const IconComponent = step.icon;
+
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.08, duration: 0.5 }}
+                  className="flex flex-col items-center text-center group"
+                >
+                  {/* Step Circle with Icon */}
+                  <div className="w-16 h-16 rounded-full border border-[#C5A880] bg-[#FAF8F5] flex items-center justify-center text-[#B89047] shadow-xs group-hover:bg-[#B89047] group-hover:text-white transition-all duration-300 relative z-10">
+                    <IconComponent className="w-6 h-6 stroke-[1.25]" />
+                  </div>
+
+                  {/* Text Details */}
+                  <div className="mt-5 space-y-1.5 px-2">
+                    <h3 className="font-serif font-medium text-base text-[#0C1E36] tracking-wide">
+                      {step.num}. {step.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 font-sans font-light leading-relaxed max-w-[150px] mx-auto">
+                      {step.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
         </div>
+
       </div>
     </section>
   );
