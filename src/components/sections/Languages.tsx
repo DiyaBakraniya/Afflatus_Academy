@@ -84,20 +84,22 @@ export const Languages: React.FC<LanguagesProps> = ({
           <div className="w-full rounded-[12px] shadow-sm border border-black/5 overflow-hidden px-8" style={{ boxShadow: '0 8px 26px rgba(4,10,25,0.28)' }}>
             <div className="flex flex-col lg:flex-row items-stretch h-[460px]">
             {/* Left Passport Intro */}
-            <div className="w-full lg:w-[380px] min-h-[420px] p-4 relative text-white flex items-center">
+            <div className="w-full lg:w-[300px] min-h-[420px] p-4 relative text-white flex items-center">
               <div className="flex items-center gap-4">
                 {/* Passport visual - provided image asset */}
-                <div className="relative w-[170px] h-[190px] flex-shrink-0">
-                  <img
+                <div>
+                  
+                </div>
+                <img
                     src="/images/passport_images.png"
+                    className="relative w-[50px] h-[50px] flex-shrink-0"
                     alt="Passport cover"
                     className="w-full h-full object-contain rounded-sm transform -rotate-6 shadow-lg"
                     style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.45)' }}
                   />
-                </div>
 
                 <div className="relative">
-                  <span className="block text-xs font-bold tracking-widest uppercase text-[#C49A45]">4. LANGUAGE PASSPORT</span>
+                  <span className="block text-xs font-bold tracking-widest uppercase text-[#C49A45]"></span>
                   <h3 className="mt-2 text-2xl font-serif font-medium leading-tight">Your Journey.<br/>Your Progress.</h3>
                   <p className="mt-2 text-sm font-sans text-[#E6E6E6] max-w-[260px]">Collect stamps, complete levels and unlock new opportunities.</p>
                   <div className="mt-4">

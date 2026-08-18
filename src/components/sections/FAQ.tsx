@@ -21,11 +21,11 @@ export const FAQ: React.FC = () => {
 
   return (
     <section id="faq" className="py-24 bg-[#FAF8F5] relative overflow-hidden border-b border-[#C5A880]/15">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 xl:px-6 lg:px-8">
         
         {/* Title */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#B89047] block">
+          <span className="text-lg font-bold tracking-[0.25em] uppercase text-[#B89047] block">
             FREQUENTLY ASKED QUESTIONS
           </span>
           <h2 className="text-3xl sm:text-4xl font-serif font-medium text-[#0C1E36] tracking-wide">
