@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import { LANGUAGES_DATA } from '../../data/academyData';
 import { LanguageCourse } from '../../types';
 // using provided /public/images/* stamp assets directly
@@ -77,24 +76,24 @@ export const Languages: React.FC<LanguagesProps> = ({
     english: 'england'
   };
   return (
-    <section id="courses" className="py-6 bg-[#F5F0E7] relative overflow-hidden">
+    <section id="courses" className="py-6 bg-[#F5F0E7] relative overflow-hidden" >
       {/* Full-bleed navy banner */}
       <div className="w-full bg-[#081C35]">
         <div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'calc(100% - 80px)' }}>
           <div className="w-full rounded-[12px] shadow-sm border border-black/5 overflow-hidden px-8" style={{ boxShadow: '0 8px 26px rgba(4,10,25,0.28)' }}>
-            <div className="flex flex-col lg:flex-row items-stretch h-[460px]">
+            <div className="flex flex-col lg:flex-row items-stretch h-[460px] ">
             {/* Left Passport Intro */}
             <div className="w-full lg:w-[300px] min-h-[420px] p-4 relative text-white flex items-center">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-8">
                 {/* Passport visual - provided image asset */}
                 <div>
                   
                 </div>
                 <img
                     src="/images/passport_images.png"
-                    className="relative w-[50px] h-[50px] flex-shrink-0"
+                    className="relative w-[50px] h-[50px] flex-shrink-0 mr-100px mr-100px w-full h-full object-contain rounded-sm transform -rotate-6 shadow-lg"
                     alt="Passport cover"
-                    className="w-full h-full object-contain rounded-sm transform -rotate-6 shadow-lg"
+               
                     style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.45)' }}
                   />
 

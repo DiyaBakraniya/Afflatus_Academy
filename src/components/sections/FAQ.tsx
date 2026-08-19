@@ -21,7 +21,7 @@ export const FAQ: React.FC = () => {
 
   return (
     <section id="faq" className="py-24 bg-[#FAF8F5] relative overflow-hidden border-b border-[#C5A880]/15">
-      <div className="max-w-4xl mx-auto px-4 xl:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 3xl:px-6 lg:px-8">
         
         {/* Title */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
@@ -64,7 +64,7 @@ export const FAQ: React.FC = () => {
                 >
                   <button
                     onClick={() => toggleAcc(faq.id)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-serif font-medium text-[#0C1E36] text-base hover:text-[#B89047] transition-colors cursor-pointer"
+                    className="w-full p-4 4xl:p-10 text-left flex items-center justify-between gap-4 font-serif font-medium text-[#0C1E36] text-base hover:text-[#B89047] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-3">
                       <HelpCircle className="w-5 h-5 text-[#B89047] shrink-0 stroke-[1.5]" />
