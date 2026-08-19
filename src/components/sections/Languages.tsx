@@ -49,7 +49,7 @@ export const Languages: React.FC<LanguagesProps> = ({
   onSelectCourse,
   onOpenApply,
 }) => {
-  
+
 
   const levelLabels = ['A1', 'A2', 'B1', 'B2'];
 
@@ -83,99 +83,95 @@ export const Languages: React.FC<LanguagesProps> = ({
         <div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'calc(100% - 80px)' }}>
           <div className="w-full rounded-[12px] shadow-sm border border-black/5 overflow-hidden px-8" style={{ boxShadow: '0 8px 26px rgba(4,10,25,0.28)' }}>
             <div className="flex flex-col lg:flex-row items-stretch h-[460px]">
-            {/* Left Passport Intro */}
-            <div className="w-full lg:w-[300px] min-h-[420px] p-4 relative text-white flex items-center">
-              <div className="flex items-center gap-4">
-                {/* Passport visual - provided image asset */}
-                <div>
-                  
-                </div>
-                <img
+              {/* Left Passport Intro */}
+              <div className="w-fit lg:w-[550px] min-h-[420px] p-1 relative text-white flex items-center">
+                <div className="flex items-center gap-0">
+                  {/* Passport visual - provided image asset */}
+                  <img
                     src="/images/passport_images.png"
-                    className="relative w-[50px] h-[50px] flex-shrink-0"
                     alt="Passport cover"
-                    className="w-full h-full object-contain rounded-sm transform -rotate-6 shadow-lg"
+                    className="relative w-[300px] h-[400px] flex-shrink-0 rounded-sm transform -rotate-6 shadow-lg opacity-70"
                     style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.45)' }}
                   />
 
-                <div className="relative">
-                  <span className="block text-xs font-bold tracking-widest uppercase text-[#C49A45]"></span>
-                  <h3 className="mt-2 text-2xl font-serif font-medium leading-tight">Your Journey.<br/>Your Progress.</h3>
-                  <p className="mt-2 text-sm font-sans text-[#E6E6E6] max-w-[260px]">Collect stamps, complete levels and unlock new opportunities.</p>
-                  <div className="mt-4">
-                    <button
-                      onClick={() => onOpenApply('English')}
-                      className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-[#C49A45] text-[#C49A45] bg-transparent hover:bg-[#C49A45]/10 transition-all text-sm font-bold"
-                    >
-                      View My Progress
-                      <span className="ml-1">+</span>
-                    </button>
+                  <div className="relative">
+                    <span className="block text-xs font-bold tracking-widest uppercase text-[#C49A45]"></span>
+                    <h3 className="mt-2 text-2xl font-serif font-medium leading-tight">Your Journey.<br />Your Progress.</h3>
+                    <p className="mt-2 text-sm font-sans text-[#E6E6E6] max-w-[260px]">Collect stamps, complete levels and unlock new opportunities.</p>
+                    <div className="mt-4">
+                      <button
+                        onClick={() => onOpenApply('English')}
+                        className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-[#C49A45] text-[#C49A45] bg-transparent hover:bg-[#C49A45]/10 transition-all text-sm font-bold"
+                      >
+                        View My Progress
+                        <span className="ml-1">+</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Right: tight horizontal passport cards */}
-            <div className="w-full lg:flex-1 p-4 overflow-hidden flex items-center">
-              <div className="w-full" style={{ overflow: 'hidden' }}>
-                <div className="mx-auto" style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 150px)', gap: 70, justifyContent: 'start', alignItems: 'start' }}>
-                  {orderedCourses.map((course, idx) => (
-                    <motion.button
-                      key={course.id}
-                      onClick={() => onSelectCourse(course)}
-                      whileHover={{ translateY: -6 }}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.03 }}
-                      className="relative w-[200px] h-[420px] bg-[#F7F1E7] border border-[#E8DDD1] rounded-[10px] flex flex-col items-center text-center px-3 py-4 cursor-pointer hover:shadow-lg transition-all"
-                    >
-                      <div className="text-[20px] font-serif text-[#0C1E36] tracking-widest mb-1">{course.name.toUpperCase()}</div>
+              {/* Right: tight horizontal passport cards */}
+              <div className="w-full lg:flex-1 p-4 overflow-hidden flex items-center">
+                <div className="w-full" style={{ overflow: 'hidden' }}>
+                  <div className="mx-auto" style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 150px)', gap: 70, justifyContent: 'start', alignItems: 'start' }}>
+                    {orderedCourses.map((course, idx) => (
+                      <motion.button
+                        key={course.id}
+                        onClick={() => onSelectCourse(course)}
+                        whileHover={{ translateY: -6 }}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: idx * 0.03 }}
+                        className="relative w-[200px] h-[420px] bg-[#F7F1E7] border border-[#E8DDD1] rounded-[10px] flex flex-col items-center text-center px-3 py-4 cursor-pointer hover:shadow-lg transition-all"
+                      >
+                        <div className="text-[20px] font-serif text-[#0C1E36] tracking-widest mb-1">{course.name.toUpperCase()}</div>
 
-                      <div className="flex items-center justify-center">
-                        <div className="w-[85%] h-[240px] bg-transparent flex items-center justify-center overflow-hidden">
-                          {/* Use provided stamp image assets from /public/images with explicit filename mapping */}
-                          <img
-                            src={`/images/${stampMap[course.id] ?? course.id}.png`}
-                            alt={`${course.name} stamp`}
-                            className="max-w-full max-h-full object-contain"
-                          />
+                        <div className="flex items-center justify-center">
+                          <div className="w-[85%] h-[240px] bg-transparent flex items-center justify-center overflow-hidden">
+                            {/* Use provided stamp image assets from /public/images with explicit filename mapping */}
+                            <img
+                              src={`/images/${stampMap[course.id] ?? course.id}.png`}
+                              alt={`${course.name} stamp`}
+                              className="max-w-full max-h-full object-contain"
+                            />
+                          </div>
                         </div>
-                      </div>
 
-                      {/* decorative line */}
-                      <div className="mt-3 mb-1 flex items-center justify-center gap-2">
-                        <span className="block h-px w-8 bg-[#C49A45]" />
-                        <span className="text-[#C49A45] text-sm">●</span>
-                        <span className="block h-px w-8 bg-[#C49A45]" />
-                      </div>
+                        {/* decorative line */}
+                        <div className="mt-3 mb-1 flex items-center justify-center gap-2">
+                          <span className="block h-px w-8 bg-[#C49A45]" />
+                          <span className="text-[#C49A45] text-sm">●</span>
+                          <span className="block h-px w-8 bg-[#C49A45]" />
+                        </div>
 
-                      <div className="mt-auto w-full pb-2">
-                        <div className="flex items-center justify-center gap-6 mb-1">
-                          {['A1', 'A2'].map((lvl) => (
-                            <div key={lvl} className="flex items-center gap-1">
-                              <div className="text-sm font-serif text-[#0C1E36]">{lvl}</div>
-                              <div style={{ color: progress[course.id]?.includes(lvl) ? '#C49A45' : '#9AA3AD' }}>{progress[course.id]?.includes(lvl) ? '✓' : '○'}</div>
-                            </div>
-                          ))}
+                        <div className="mt-auto w-full pb-2">
+                          <div className="flex items-center justify-center gap-6 mb-1">
+                            {['A1', 'A2'].map((lvl) => (
+                              <div key={lvl} className="flex items-center gap-1">
+                                <div className="text-sm font-serif text-[#0C1E36]">{lvl}</div>
+                                <div style={{ color: progress[course.id]?.includes(lvl) ? '#C49A45' : '#9AA3AD' }}>{progress[course.id]?.includes(lvl) ? '✓' : '○'}</div>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="flex items-center justify-center gap-6">
+                            {['B1', 'B2'].map((lvl) => (
+                              <div key={lvl} className="flex items-center gap-1">
+                                <div className="text-sm font-serif text-[#0C1E36]">{lvl}</div>
+                                <div className="text-slate-400">○</div>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                        <div className="flex items-center justify-center gap-6">
-                          {['B1', 'B2'].map((lvl) => (
-                            <div key={lvl} className="flex items-center gap-1">
-                              <div className="text-sm font-serif text-[#0C1E36]">{lvl}</div>
-                              <div className="text-slate-400">○</div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.button>
-                  ))}
+                      </motion.button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
     </section>
   );
 };
